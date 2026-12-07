@@ -1,0 +1,19 @@
+name: world-libraries
+on:
+  schedule: [{ cron: '23 4 * * 1' }]   # UTC, weekly
+  push:
+    branches: [main]
+    paths: ['tools/world_libraries.py', '.github/workflows/world-libraries.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/world_libraries.py data/world-libraries.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/world-libraries.json
+          git diff --cached --quiet || (git commit -m 'Refresh world libraries from Wikidata' && git pull --rebase && git push)
