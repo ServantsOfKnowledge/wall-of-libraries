@@ -1,27 +1,151 @@
 {
+"alexandrina": {
+"from": "https://www.bibalex.org/images/favicon.ico",
+"src": "assets/logos/alexandrina.ico"
+},
+"asb": {
+"from": "https://www.asiaticsociety.org.in/templates/allrounder3/favicon.ico",
+"src": "assets/logos/asb.ico"
+},
+"asb-za": {
+"from": "https://www.africanstorybook.org/images/apple-icon-180x180.png",
+"src": "assets/logos/asb-za.png"
+},
+"beinecke": {
+"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1795976874",
+"src": "assets/logos/beinecke.png"
+},
 "bl": {
 "from": "https://www.bl.uk/favicon.ico?favicon.3in-xa4kp2z8f.ico",
 "src": "assets/logos/bl.ico"
+},
+"bnb": {
+"from": "https://www.gov.br/bn/apple-touch-icon.png",
+"src": "assets/logos/bnb.png"
+},
+"bncl": {
+"from": "https://www.bibliotecanacional.gob.cl/themes/custom/theme_snpc/favicon.ico",
+"src": "assets/logos/bncl.ico"
+},
+"bnf": {
+"from": "https://www.bnf.fr/themes/custom/bnfsi/favicon.ico",
+"src": "assets/logos/bnf.ico"
+},
+"bnmm": {
+"from": "https://www.bn.gov.ar/apple-touch-icon.png",
+"src": "assets/logos/bnmm.png"
+},
+"bodleian": {
+"from": "https://www.bodleian.ox.ac.uk/sites/default/files/styles/apple-touch-icon-180x180/public/bodreader/site-favicon/bod-favicon.png?itok=N2Q-BZFM",
+"src": "assets/logos/bodleian.png"
+},
+"bpl": {
+"from": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/30/2016/12/share_logo.png",
+"src": "assets/logos/bpl.png"
+},
+"calgary": {
+"from": "https://www.calgarylibrary.ca/apple-touch-icon.png",
+"src": "assets/logos/calgary.png"
+},
+"chicago": {
+"from": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/3/2016/04/CPLreverse_web_200x200.png",
+"src": "assets/logos/chicago.png"
+},
+"dnb": {
+"from": "https://www.dnb.de/SiteGlobals/Frontend/DNBWeb/Images/favicon.png?__blob=normal&v=5",
+"src": "assets/logos/dnb.png"
+},
+"dokk1": {
+"from": "https://dokk1.dk/themes/custom/dokk_two/favicon.ico",
+"src": "assets/logos/dokk1.ico"
 },
 "dpla": {
 "from": "https://dp.la/static/favicons/apple-touch-icon.png",
 "src": "assets/logos/dpla.png"
 },
+"folger": {
+"from": "https://www.folger.edu/static/apple-touch-icon.png",
+"src": "assets/logos/folger.png"
+},
+"harvard": {
+"from": "https://library.harvard.edu/themes/custom/harvard/favicon.ico",
+"src": "assets/logos/harvard.ico"
+},
+"hkcl": {
+"from": "https://www.hkpl.gov.hk/favicon.ico",
+"src": "assets/logos/hkcl.ico"
+},
 "ia": {
 "from": "https://archive.org/offshoot_assets/apple-touch-icon.png",
 "src": "assets/logos/ia.png"
+},
+"kb": {
+"from": "https://www.kb.nl/themes/custom/kbcorporate/static/images/favicon/apple-touch-icon-1024x1024.png",
+"src": "assets/logos/kb.png"
+},
+"knls": {
+"from": "https://www.knls.ac.ke/wp-content/uploads/2026/08/cropped-knls-logo-1-192x192.jpg",
+"src": "assets/logos/knls.jpg"
+},
+"lfl": {
+"from": "https://littlefreelibrary.org/wp-content/uploads/2023/04/cropped-LFL_RGB_Icon_Blue@1x-180x180.png",
+"src": "assets/logos/lfl.png"
 },
 "loc": {
 "from": "https://www.loc.gov/static/images/favicons/favicon.ico",
 "src": "assets/logos/loc.ico"
 },
+"natlib-nz": {
+"from": "https://natlib.govt.nz/favicon.ico",
+"src": "assets/logos/natlib-nz.ico"
+},
+"ndl": {
+"from": "https://www.ndl.go.jp/assets/hp/favicon/apple-touch-icon.png",
+"src": "assets/logos/ndl.png"
+},
 "ndli": {
 "from": "https://ndl.iitkgp.ac.in/favicon.ico",
 "src": "assets/logos/ndli.ico"
 },
+"nla": {
+"from": "https://www.library.gov.au/themes/custom/nla/favicon.ico",
+"src": "assets/logos/nla.ico"
+},
+"nlb": {
+"from": "https://www.nlb.gov.sg/favicon.ico",
+"src": "assets/logos/nlb.ico"
+},
+"nlc": {
+"from": "https://www.nlc.cn/template_resource/20186/img/favicon.ico",
+"src": "assets/logos/nlc.ico"
+},
+"nli": {
+"from": "https://nationallibrary.gov.in/favicon.ico",
+"src": "assets/logos/nli.ico"
+},
+"nlk": {
+"from": "https://www.nl.go.kr/resource/templete/nl/common/img/common/favicon.png",
+"src": "assets/logos/nlk.png"
+},
+"nypl": {
+"from": "https://www.nypl.org/favicon.ico",
+"src": "assets/logos/nypl.ico"
+},
+"onb": {
+"from": "https://www.onb.ac.at/favicon.ico",
+"src": "assets/logos/onb.ico"
+},
+"oodi": {
+"from": "https://oodihelsinki.fi/wp-content/uploads/2018/05/apple-touch-icon-152x152.png",
+"src": "assets/logos/oodi.png"
+},
 "pg": {
 "from": "https://www.gutenberg.org/gutenberg/favicon.ico",
 "src": "assets/logos/pg.ico"
+},
+"qnl": {
+"from": "https://www.qnl.qa/sites/default/files/qnl_favicon.ico",
+"src": "assets/logos/qnl.ico"
 },
 "rekhta": {
 "from": "https://rekhta.pc.cdn.bitgravity.com/content/images/favico.png",
@@ -31,12 +155,64 @@
 "from": "https://www.rmrl.in/favicon.ico",
 "src": "assets/logos/rmrl.ico"
 },
+"rsl": {
+"from": "https://www.rsl.ru/favicon-32x32.png",
+"src": "assets/logos/rsl.png"
+},
+"rylands": {
+"from": "https://www.manchester.ac.uk/medialibrary/images/corporate/favicon.ico",
+"src": "assets/logos/rylands.ico"
+},
 "schomburg": {
 "from": "https://www.nypl.org/favicon.ico",
 "src": "assets/logos/schomburg.ico"
 },
+"seattle": {
+"from": "https://www.spl.org/Seattle-Public-Library/images/Footer-images/icon.png",
+"src": "assets/logos/seattle.png"
+},
+"slnsw": {
+"from": "https://www.sl.nsw.gov.au/favicon/apple-touch-icon.png",
+"src": "assets/logos/slnsw.png"
+},
+"slv": {
+"from": "https://www.slv.vic.gov.au/sites/all/themes/corp/images/apple-touch-icon.png",
+"src": "assets/logos/slv.png"
+},
 "sok": {
 "from": "https://servantsofknowledge.in/assets/icons/apple-touch-icon.png",
 "src": "assets/logos/sok.png"
+},
+"stgall": {
+"from": "https://stiftsbezirk.ch/favicon.ico",
+"src": "assets/logos/stgall.ico"
+},
+"sthlm": {
+"from": "https://biblioteket.stockholm.se/favicon.ico",
+"src": "assets/logos/sthlm.ico"
+},
+"storyweaver": {
+"from": "https://storyweaver.org.in/favicon.ico",
+"src": "assets/logos/storyweaver.ico"
+},
+"strahov": {
+"from": "https://www.strahovskyklaster.cz/file/dcef5277620dfea3c975a73fcde21edd/165/favicon/Lilie_ikona.png",
+"src": "assets/logos/strahov.png"
+},
+"tcd": {
+"from": "https://www.tcd.ie/favicon.ico?v=3",
+"src": "assets/logos/tcd.ico"
+},
+"tpl": {
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796642641050",
+"src": "assets/logos/tpl.ico"
+},
+"turanga": {
+"from": "https://cdn-web-main.bibliocms.com/wp-content/uploads/sites/5/2022/02/CCC-Libraries-200x200px.png",
+"src": "assets/logos/turanga.png"
+},
+"vatican": {
+"from": "https://www.vaticanlibrary.va/favicon.ico",
+"src": "assets/logos/vatican.ico"
 }
 }
