@@ -147,10 +147,6 @@
 "from": "https://www.qnl.qa/sites/default/files/qnl_favicon.ico",
 "src": "assets/logos/qnl.ico"
 },
-"rekhta": {
-"from": "https://rekhta.pc.cdn.bitgravity.com/content/images/favico.png",
-"src": "assets/logos/rekhta.png"
-},
 "rmrl": {
 "from": "https://www.rmrl.in/favicon.ico",
 "src": "assets/logos/rmrl.ico"
@@ -204,7 +200,7 @@
 "src": "assets/logos/tcd.ico"
 },
 "tpl": {
-"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796642641050",
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796642422988",
 "src": "assets/logos/tpl.ico"
 },
 "turanga": {
