@@ -1,0 +1,42 @@
+{
+"bl": {
+"from": "https://www.bl.uk/favicon.ico?favicon.3in-xa4kp2z8f.ico",
+"src": "assets/logos/bl.ico"
+},
+"dpla": {
+"from": "https://dp.la/static/favicons/apple-touch-icon.png",
+"src": "assets/logos/dpla.png"
+},
+"ia": {
+"from": "https://archive.org/offshoot_assets/apple-touch-icon.png",
+"src": "assets/logos/ia.png"
+},
+"loc": {
+"from": "https://www.loc.gov/static/images/favicons/favicon.ico",
+"src": "assets/logos/loc.ico"
+},
+"ndli": {
+"from": "https://ndl.iitkgp.ac.in/favicon.ico",
+"src": "assets/logos/ndli.ico"
+},
+"pg": {
+"from": "https://www.gutenberg.org/gutenberg/favicon.ico",
+"src": "assets/logos/pg.ico"
+},
+"rekhta": {
+"from": "https://rekhta.pc.cdn.bitgravity.com/content/images/favico.png",
+"src": "assets/logos/rekhta.png"
+},
+"rmrl": {
+"from": "https://www.rmrl.in/favicon.ico",
+"src": "assets/logos/rmrl.ico"
+},
+"schomburg": {
+"from": "https://www.nypl.org/favicon.ico",
+"src": "assets/logos/schomburg.ico"
+},
+"sok": {
+"from": "https://servantsofknowledge.in/assets/icons/apple-touch-icon.png",
+"src": "assets/logos/sok.png"
+}
+}
