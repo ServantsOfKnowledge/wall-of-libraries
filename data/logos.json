@@ -20,7 +20,7 @@
 "src": "assets/logos/asiatic-kol.png"
 },
 "beinecke": {
-"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1795976874",
+"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1796008273",
 "src": "assets/logos/beinecke.png"
 },
 "bhl": {
@@ -91,6 +91,10 @@
 "from": "https://www.folger.edu/static/apple-touch-icon.png",
 "src": "assets/logos/folger.png"
 },
+"haidara": {
+"from": "https://savamadci.org/wp-content/uploads/2022/11/70a6b4e59955908ff88eaca90dd2300c.png",
+"src": "assets/logos/haidara.png"
+},
 "harvard": {
 "from": "https://library.harvard.edu/themes/custom/harvard/favicon.ico",
 "src": "assets/logos/harvard.ico"
@@ -100,7 +104,7 @@
 "src": "assets/logos/hathi.png"
 },
 "hkcl": {
-"from": "https://icons.duckduckgo.com/ip3/www.hkpl.gov.hk.ico",
+"from": "https://www.hkpl.gov.hk/favicon.ico",
 "src": "assets/logos/hkcl.ico"
 },
 "ia": {
@@ -259,8 +263,12 @@
 "from": "https://www.tcd.ie/favicon.ico?v=3",
 "src": "assets/logos/tcd.ico"
 },
+"tianyi": {
+"from": "https://www.tianyige.com.cn/static/media/favicon.14d2bea0.ico",
+"src": "assets/logos/tianyi.ico"
+},
 "tpl": {
-"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796729067091",
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796728387645",
 "src": "assets/logos/tpl.ico"
 },
 "turanga": {
