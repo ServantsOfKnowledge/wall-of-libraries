@@ -1,7 +1,11 @@
 {
+"admont": {
+"from": "https://stiftadmont.b-cdn.net/wp-content/uploads/cropped-icon-only-300x300.png",
+"src": "assets/logos/admont.png"
+},
 "alexandrina": {
-"from": "https://www.bibalex.org/images/favicon.ico",
-"src": "assets/logos/alexandrina.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bibliotheca_Alexandrina_%28logo%29.svg/330px-Bibliotheca_Alexandrina_%28logo%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/alexandrina.png"
 },
 "asb": {
 "from": "https://www.asiaticsociety.org.in/templates/allrounder3/favicon.ico",
@@ -11,13 +15,21 @@
 "from": "https://www.africanstorybook.org/images/apple-icon-180x180.png",
 "src": "assets/logos/asb-za.png"
 },
+"asiatic-kol": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Logo_of_the_Asiatic_Society_of_Bengal_in_1905_depicting_Sir_William_Jones.png/330px-Logo_of_the_Asiatic_Society_of_Bengal_in_1905_depicting_Sir_William_Jones.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/asiatic-kol.png"
+},
 "beinecke": {
 "from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1795976874",
 "src": "assets/logos/beinecke.png"
 },
+"bhl": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/BHL-Combined.svg/330px-BHL-Combined.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/bhl.png"
+},
 "bl": {
-"from": "https://www.bl.uk/favicon.ico?favicon.3in-xa4kp2z8f.ico",
-"src": "assets/logos/bl.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/BritishLibrary.svg/330px-BritishLibrary.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/bl.png"
 },
 "bnb": {
 "from": "https://www.gov.br/bn/apple-touch-icon.png",
@@ -27,9 +39,17 @@
 "from": "https://www.bibliotecanacional.gob.cl/themes/custom/theme_snpc/favicon.ico",
 "src": "assets/logos/bncl.ico"
 },
+"bne": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/BNE_logo.svg/330px-BNE_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/bne.png"
+},
 "bnf": {
-"from": "https://www.bnf.fr/themes/custom/bnfsi/favicon.ico",
-"src": "assets/logos/bnf.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Logo_BnF.svg/330px-Logo_BnF.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/bnf.png"
+},
+"bnjm": {
+"from": "https://bnjm.cu/icon.png",
+"src": "assets/logos/bnjm.png"
 },
 "bnmm": {
 "from": "https://www.bn.gov.ar/apple-touch-icon.png",
@@ -63,6 +83,10 @@
 "from": "https://dp.la/static/favicons/apple-touch-icon.png",
 "src": "assets/logos/dpla.png"
 },
+"europeana": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Europeana_logo_black.svg/330px-Europeana_logo_black.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/europeana.png"
+},
 "folger": {
 "from": "https://www.folger.edu/static/apple-touch-icon.png",
 "src": "assets/logos/folger.png"
@@ -71,8 +95,12 @@
 "from": "https://library.harvard.edu/themes/custom/harvard/favicon.ico",
 "src": "assets/logos/harvard.ico"
 },
+"hathi": {
+"from": "https://icons.duckduckgo.com/ip3/www.hathitrust.org.ico",
+"src": "assets/logos/hathi.png"
+},
 "hkcl": {
-"from": "https://www.hkpl.gov.hk/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.hkpl.gov.hk.ico",
 "src": "assets/logos/hkcl.ico"
 },
 "ia": {
@@ -87,16 +115,28 @@
 "from": "https://www.knls.ac.ke/wp-content/uploads/2026/08/cropped-knls-logo-1-192x192.jpg",
 "src": "assets/logos/knls.jpg"
 },
+"lac": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Library_and_Archives_Canada_Logo.svg/330px-Library_and_Archives_Canada_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/lac.png"
+},
+"laurenziana": {
+"from": "https://www.bmlonline.it/wp-content/uploads/2019/02/logobml.png",
+"src": "assets/logos/laurenziana.png"
+},
 "lfl": {
 "from": "https://littlefreelibrary.org/wp-content/uploads/2023/04/cropped-LFL_RGB_Icon_Blue@1x-180x180.png",
 "src": "assets/logos/lfl.png"
 },
+"lob": {
+"from": "https://www.birmingham.gov.uk/site/favicon/apple-touch-icon-180x180.png?v=kPP6reKB8a",
+"src": "assets/logos/lob.png"
+},
 "loc": {
-"from": "https://www.loc.gov/static/images/favicons/favicon.ico",
-"src": "assets/logos/loc.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Logo_of_the_United_States_Library_of_Congress.svg/330px-Logo_of_the_United_States_Library_of_Congress.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/loc.png"
 },
 "natlib-nz": {
-"from": "https://natlib.govt.nz/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/natlib.govt.nz.ico",
 "src": "assets/logos/natlib-nz.ico"
 },
 "ndl": {
@@ -104,7 +144,7 @@
 "src": "assets/logos/ndl.png"
 },
 "ndli": {
-"from": "https://ndl.iitkgp.ac.in/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/ndl.iitkgp.ac.in.ico",
 "src": "assets/logos/ndli.ico"
 },
 "nla": {
@@ -112,8 +152,8 @@
 "src": "assets/logos/nla.ico"
 },
 "nlb": {
-"from": "https://www.nlb.gov.sg/favicon.ico",
-"src": "assets/logos/nlb.ico"
+"from": "https://icons.duckduckgo.com/ip3/www.nlb.gov.sg.ico",
+"src": "assets/logos/nlb.png"
 },
 "nlc": {
 "from": "https://www.nlc.cn/template_resource/20186/img/favicon.ico",
@@ -122,6 +162,10 @@
 "nli": {
 "from": "https://nationallibrary.gov.in/favicon.ico",
 "src": "assets/logos/nli.ico"
+},
+"nli-il": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/NLI-Logo-RTL.png/330px-NLI-Logo-RTL.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/nli-il.png"
 },
 "nlk": {
 "from": "https://www.nl.go.kr/resource/templete/nl/common/img/common/favicon.png",
@@ -139,25 +183,37 @@
 "from": "https://oodihelsinki.fi/wp-content/uploads/2018/05/apple-touch-icon-152x152.png",
 "src": "assets/logos/oodi.png"
 },
+"pdl": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Panjab_Digital_Library_New_Logo.jpg/330px-Panjab_Digital_Library_New_Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/pdl.jpg"
+},
+"perpusnas": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Perpustakaan_Nasional_Republik_Indonesia_insignia.svg/330px-Perpustakaan_Nasional_Republik_Indonesia_insignia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/perpusnas.png"
+},
 "pg": {
-"from": "https://www.gutenberg.org/gutenberg/favicon.ico",
-"src": "assets/logos/pg.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Project_Gutenberg_logo.svg/330px-Project_Gutenberg_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/pg.png"
 },
 "qnl": {
 "from": "https://www.qnl.qa/sites/default/files/qnl_favicon.ico",
 "src": "assets/logos/qnl.ico"
+},
+"rekhta": {
+"from": "https://rekhta.pc.cdn.bitgravity.com/content/images/favico.png",
+"src": "assets/logos/rekhta.png"
 },
 "rmrl": {
 "from": "https://www.rmrl.in/favicon.ico",
 "src": "assets/logos/rmrl.ico"
 },
 "rsl": {
-"from": "https://www.rsl.ru/favicon-32x32.png",
-"src": "assets/logos/rsl.png"
+"from": "https://www.rsl.ru/favicon.ico",
+"src": "assets/logos/rsl.ico"
 },
 "rylands": {
-"from": "https://www.manchester.ac.uk/medialibrary/images/corporate/favicon.ico",
-"src": "assets/logos/rylands.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/John_Rylands_Library_2.jpg/330px-John_Rylands_Library_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/rylands.jpg"
 },
 "schomburg": {
 "from": "https://www.nypl.org/favicon.ico",
@@ -195,12 +251,16 @@
 "from": "https://www.strahovskyklaster.cz/file/dcef5277620dfea3c975a73fcde21edd/165/favicon/Lilie_ikona.png",
 "src": "assets/logos/strahov.png"
 },
+"stuttgart": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Stadtbibliothek_Stuttgart_Logo.svg/330px-Stadtbibliothek_Stuttgart_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/stuttgart.png"
+},
 "tcd": {
 "from": "https://www.tcd.ie/favicon.ico?v=3",
 "src": "assets/logos/tcd.ico"
 },
 "tpl": {
-"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796642422988",
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796729067091",
 "src": "assets/logos/tpl.ico"
 },
 "turanga": {
@@ -208,7 +268,7 @@
 "src": "assets/logos/turanga.png"
 },
 "vatican": {
-"from": "https://www.vaticanlibrary.va/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.vaticanlibrary.va.ico",
 "src": "assets/logos/vatican.ico"
 }
 }
