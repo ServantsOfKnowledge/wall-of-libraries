@@ -1,5 +1,15 @@
 {
 const KINDS = { digital: 'Digital', national: 'National', public: 'Public', academic: 'University and college', research: 'Research, rare books and manuscripts', religious: 'Monastic and religious', community: 'Community and mobile', library: 'Other libraries' };
+// Wikidata files most places under the plain class (just "library"); these sort them by words in their name, first match wins, accents stripped.
+const OTHER = 'library', NAMED = [
+  ['national', /\bnational|nacional|nazionale|nationale|national(bibliothek)?|staatsbibliothek|landesbibliothek/i],
+  ['religious', /dioces|parroc|parish|convent|monast|abbey|abbaye|abbazia|kloster|stift\b|seminar|theolog|church|chiesa|kirche|eglis|iglesia|cattedral|cathedral|capitol|mosque|mezquita|temple|tempel|synagog|islam|jewish|ebraic|evangel|cathol|cattolic|katholisch|frati|suore|figlie|francescan|cappuccin|domenican|gesuit|jesuit|bible|biblic|bud+h|buddhis|mission|madrasa|religio|vescov|arcivesc|padri|irma|fray|cardinal|salesian|don bosco|capuchin|benedictin|benedictin/i],
+  ['academic', /universi|universidad|universita|universite|college|colegio|collegio|hochschule|faculty|facolt|faculdade|facultad|fakult|school|scuola|schule|escola|escuela|ecole|liceo|lycee|gymnasium|istituto comprensivo|campus|student|polytechn|politecn|academy of fine|accademia di belle|\bIES\b|institut(e|o)? (of|de|fur) tech|dipartimento|department|departamento|catedra/i],
+  ['public', /public|publica|publique|pubblica|publiczna|municipal|comunal|comunale|civica|civic|city|ciudad|stadt|stadt|gemeinde|bucherei|\bcentral|county|town|village|miejska|gminna|powiatowa|wojewodzka|regional|provincial|district|branch|bibliotheque (de|d'|du|des|municipale)|mediatheque|mediateca|bibliotheek|kirjasto|bibliotek\b|folkbibliotek|knihovna|konyvtar|kniznica|varosi|central library|state library|памяти|централ|библиотека|図書館|도서관|图书馆|圖書館/i],
+  ['community', /community|comunit|children|kinder|infant|ragazzi|youth|jugend|prison|carcer|mobile|bookmobile|little free|people|popolare|popular|sociale|social|club|circulo|circolo|seed library|popolare/i],
+  ['research', /research|forschung|ricerca|investigacion|institut|istituto|instituto|stiftung|fondazione|fundacion|foundation|society|societa|associa|verein|academ|accadem|akadem|museum|museo|musee|archiv|court|gericht|tribunal|parliament|parlament|senat|ministry|ministero|ministerio|bundes|\bamt\b|hospital|klinik|ospedale|medical|medic|\blaw\b|juris|judicial|avvocat|abogad|ejercit|army|militar|diritt|derecho|scien|wissenschaft|centre|center|centro|zentrum|fach|special|collection|fondo|bank|banca|kammer|camera|chamber|company|gmbh|s\.p\.a|srl|consiglio|council|observator|botanic|zoolog|music|musica|musik|\bart\b|\barte\b|kunst|theat|teatro|film|cinema/i],
+];
+const kindOf = n => (NAMED.find(([, re]) => re.test(n.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) || [OTHER])[0];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const NE_NAME = { 'United States': 'United States of America', 'Vatican City': 'Vatican' };
 const ANY = [['volunteer', 'Take part from home or in person'], ['online', 'Explore online'], ['open', 'Visit: reading rooms and open hours'], ['', 'Exhibitions, talks and events through the year']];
@@ -8,7 +18,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const col = k => `var(--${KINDS[k] ? k : 'library'})`;
 const px = lon => (lon + 180) / 360 * GEO.W, py = lat => (GEO.N - Math.max(GEO.S, Math.min(GEO.N, lat))) / (GEO.N - GEO.S) * GEO.H;
 const state = { kind: '', q: '', view: 'wall', country: '', st: '', city: '', near: null };
-let WV = [], WC = -1, WS = -1, WI = -1, refit = false;
+let WV = [], WC = -1, WS = -1, WI = -1, WK = -1, refit = false;
 let A = [], DAYS = [], WORLD = [], byId = {}, LOGOS = {}, DECK = [];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -35,10 +45,11 @@ const ownTag = a => a.own === 'private' ? ' · private' : ' · government';
 const kindTag = k => `<span class="kindtag"><i class="dot" style="background:${col(k)}"></i>${esc(KINDS[k] || 'Library')}</span>`;
 
 function chips() {
-  const counts = {}; for (const a of A) counts[a.kind] = (counts[a.kind] || 0) + 1;
-  $('kinds').innerHTML = `<button type="button" class="fchip" data-k="" aria-pressed="${!state.kind}">All <small>${A.length}</small></button>` +
+  const counts = {}, onWall = new Set(A.map(a => a.wikidata)), world = WK < 0 ? [] : WORLD.filter(w => !onWall.has(w[4]));
+  for (const k of [...A.map(a => a.kind), ...world.map(w => w[WK])]) counts[k] = (counts[k] || 0) + 1;
+  $('kinds').innerHTML = `<button type="button" class="fchip" data-k="" aria-pressed="${!state.kind}">All <small>${(A.length + world.length).toLocaleString()}</small></button>` +
     ['government', 'private'].map(o => `<button type="button" class="fchip own" data-k="${o}" aria-pressed="${state.kind === o}">${o === 'government' ? 'Government' : 'Private'} <small>${A.filter(a => a.own === o).length}</small></button>`).join('') +
-    Object.keys(KINDS).filter(k => counts[k]).map(k => `<button type="button" class="fchip" data-k="${k}" aria-pressed="${state.kind === k}"><i style="background:${col(k)}"></i>${esc(KINDS[k])} <small>${counts[k]}</small></button>`).join('');
+    Object.keys(KINDS).filter(k => counts[k]).map(k => `<button type="button" class="fchip" data-k="${k}" aria-pressed="${state.kind === k}"><i style="background:${col(k)}"></i>${esc(KINDS[k])} <small>${counts[k].toLocaleString()}</small></button>`).join('');
 }
 
 function wall() {
@@ -212,8 +223,9 @@ function places() {
   $('f-state').disabled = $('f-city').disabled = !state.country;
   $('f-radius').hidden = !state.near; $('f-radius').value = state.near?.r || 25; $('f-clear').hidden = !placeOn();
 }
+function worldView() { WV = placeOn() || KINDS[state.kind] ? WORLD.filter(w => (!KINDS[state.kind] || w[WK] === state.kind) && placeOk(w[3], w[WS], w[WC], w[1], w[2])) : WORLD; }
 function placed() {
-  WV = placeOn() ? WORLD.filter(w => placeOk(w[3], w[WS], w[WC], w[1], w[2])) : WORLD;
+  worldView();
   places(); render(); worldD(); showMe();
   if (state.view === 'map') fitPlace(); else refit = placeOn();
 }
@@ -266,7 +278,23 @@ $('world-toggle').onchange = afterMove;
 new ResizeObserver(() => built && afterMove()).observe($('mapwrap'));
 
 /* ---- routing and events ---- */
-function render() { chips(); wall(); events(); dots(); }
+function render() { chips(); wall(); events(); dots(); document.querySelectorAll('.cards').forEach(hintScroll); }
+// Strips that scroll sideways get ‹ › buttons, shown only on the edge that has more; data-more names those edges.
+// The buttons are hidden from screen readers and Tab: Tab still reaches every item, and focus scrolls it into view.
+function hintScroll(strip) {
+  if (strip.dataset.more != null) return;
+  const arrows = [-1, 1].map(step => { const b = document.createElement('button'); b.type = 'button'; b.className = `more ${step < 0 ? 'prev' : 'next'}`; b.textContent = step < 0 ? '‹' : '›'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.onclick = () => strip.scrollBy({ left: step * strip.clientWidth * 0.7, behavior: 'smooth' }); return b; });
+  const update = () => {
+    if (!strip.contains(arrows[0])) strip.prepend(arrows[0]), strip.append(arrows[1]);
+    strip.dataset.more = [strip.scrollLeft > 2 && 'left', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2 && 'right'].filter(Boolean).join(' ');
+  };
+  strip.addEventListener('scroll', update, { passive: true });
+  strip.addEventListener('focusin', e => e.target.matches(':focus-visible') && e.target.scrollIntoView({ block: 'nearest', inline: 'center' }));
+  new ResizeObserver(update).observe(strip);
+  new MutationObserver(update).observe(strip, { childList: true });
+  update();
+}
+['kinds', 'places'].forEach(id => hintScroll($(id))); hintScroll(document.querySelector('.tabs'));
 function route() {
   const h = location.hash.slice(1) || 'wall', open = h.startsWith('a-') && h.slice(2);
   state.view = ['wall', 'map', 'events', 'about'].includes(h) ? h : state.view;
@@ -283,7 +311,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-stamp]'); if (s) { const id = s.dataset.stamp, add = !PASS.has(id); if (add) PASS.add(id); else PASS.delete(id); savePass(); detail(id, add); return; }
   const wb = e.target.closest('button[data-w]'); if (wb) { const w = WV.find(x => x[4] === wb.dataset.w); if (w) { toMap(); fly(px(w[2]), py(w[1]), GEO.W / 40); wpop(w); } return; }
   if (e.target.closest('#shuffle')) { shuffle(DECK); wall(); return; }
-  const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; render(); return; }
+  const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; worldView(); render(); worldD(); return; }
   const f = e.target.closest('[data-focus]'); if (f) { $('detail').close(); const a = byId[f.dataset.focus]; setTimeout(() => { if (!built) { buildMap(); dots(); } focus(a); }, 0); return; }
   const b = e.target.closest('button[data-id]'); if (b) { if (state.view === 'map' && b.closest('.inview')) focus(byId[b.dataset.id]); detail(b.dataset.id); }
 });
@@ -294,7 +322,8 @@ document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.targ
 
 Promise.all([fetch('data/libraries.json').then(r => r.json()), fetch('data/world-libraries.json').then(r => r.ok ? r.json() : { libraries: [] }).catch(() => ({ libraries: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos]) => {
   LOGOS = logos;
-  A = wallData.libraries.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.libraries || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image');
+  A = wallData.libraries.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.libraries || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image'); WK = (world.fields || []).indexOf('kind');
+  if (WK >= 0) for (const w of WORLD) if (w[WK] === OTHER) w[WK] = kindOf(w[0]);
   byId = Object.fromEntries(A.map(a => [a.id, a])); DECK = shuffle(A.filter(a => a.treasure)); savePass();
   $('n-wall').textContent = A.length; $('n-countries').textContent = new Set(A.map(a => a.country)).size;
   $('n-world').textContent = WORLD.length ? `${WORLD.length.toLocaleString()} as of ${world.retrieved}` : 'filled in by the weekly refresh';
