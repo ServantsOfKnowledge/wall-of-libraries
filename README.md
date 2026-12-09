@@ -1,8 +1,10 @@
 # Wall of Libraries
 
+[![Wall of Libraries: a world map of the libraries in the guide](assets/og.png)](https://servantsofknowledge.github.io/wall-of-libraries/)
+
 **The world's libraries on one wall and one map, with the festivals, exhibitions, reading rooms and volunteer projects where anyone can meet them.**
 
-It is the companion to **[Wall of Archives](https://servantsofknowledge.github.io/wall-of-archives/)**, **[FilmFest Guide](https://omshivaprakash.github.io/filmfest-guide/)** and **[LitFest Guide](https://omshivaprakash.github.io/litfest-speaker-guide/)**, and is built the same way: one static site, no account, no ads, works offline after the first visit.
+It is a sister of **[Wall of Archives](https://servantsofknowledge.github.io/wall-of-archives/)**, **[Wall of Galleries](https://servantsofknowledge.github.io/wall-of-galleries/)** and **[Wall of Museums](https://servantsofknowledge.github.io/wall-of-museums/)**, and is built the same way: one static site, no account, no ads, works offline after the first visit.
 
 ## What you can do with it
 
