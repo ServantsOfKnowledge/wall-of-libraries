@@ -20,7 +20,7 @@
 "src": "assets/logos/asiatic-kol.png"
 },
 "beinecke": {
-"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1796008273",
+"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1795976874",
 "src": "assets/logos/beinecke.png"
 },
 "bhl": {
@@ -104,7 +104,7 @@
 "src": "assets/logos/hathi.png"
 },
 "hkcl": {
-"from": "https://www.hkpl.gov.hk/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.hkpl.gov.hk.ico",
 "src": "assets/logos/hkcl.ico"
 },
 "ia": {
@@ -148,7 +148,7 @@
 "src": "assets/logos/ndl.png"
 },
 "ndli": {
-"from": "https://icons.duckduckgo.com/ip3/ndl.iitkgp.ac.in.ico",
+"from": "https://ndl.iitkgp.ac.in/favicon.ico",
 "src": "assets/logos/ndli.ico"
 },
 "nla": {
@@ -268,7 +268,7 @@
 "src": "assets/logos/tianyi.ico"
 },
 "tpl": {
-"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796728387645",
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796815117256",
 "src": "assets/logos/tpl.ico"
 },
 "turanga": {
