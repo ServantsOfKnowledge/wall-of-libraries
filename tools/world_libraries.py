@@ -9,6 +9,10 @@ could not reach Wikidata, so the first run there is the first real test.
 import json, re, sys, time, urllib.parse, urllib.request
 from datetime import date
 
+# Closed, or no longer a place you can visit, though Wikidata does not say so yet (Om, 2026-12-10). Same list in all four walls.
+CLOSED = {'Q7433553',    # Science Gallery Dublin, closed 2022
+          'Q124618436'}  # Science Gallery Atlanta, now pop-ups only, no gallery
+
 UA = {'User-Agent': 'wall-of-libraries-data/1.0 (open data project)', 'Accept': 'application/sparql-results+json'}
 KINDS = [('digital', r'digital|online|virtual|electronic'), ('national', r'national'), ('religious', r'church|diocesan|parish|religious|monastic|ecclesiastical|abbey|mosque|temple|theolog'),
          ('community', r'mobile|bookmobile|little free|children|community|popular|people|village|rural|prison|hospital'), ('academic', r'universit|academic|college|school|student|faculty'),
@@ -47,7 +51,7 @@ def main(out):
         rows, offset = [], 0
         while True:
             page = sparql(f'''SELECT ?a ?aLabel ?coord ?countryLabel WHERE {{ ?a wdt:P31 wd:{c} ; wdt:P625 ?coord .
-              FILTER NOT EXISTS {{ ?a wdt:P576 [] }} OPTIONAL {{ ?a wdt:P17 ?country }}
+              FILTER NOT EXISTS {{ ?a wdt:P576|wdt:P3999 [] }} OPTIONAL {{ ?a wdt:P17 ?country }}
               SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,fr,es,de,it,pt,ru,ja,zh,hi". }} }} LIMIT {PAGE} OFFSET {offset}''')
             rows += page; offset += PAGE
             if len(page) < PAGE: break
@@ -55,7 +59,7 @@ def main(out):
             point = re.match(r'Point\(([-\d.eE]+) ([-\d.eE]+)\)', b['coord']['value'])
             key = qid(b['a']['value'])
             name = b.get('aLabel', {}).get('value', key)
-            if not point or key in seen or re.fullmatch(r'Q\d+', name):
+            if not point or key in seen or key in CLOSED or re.fullmatch(r'Q\d+', name):
                 continue
             seen[key] = [name, round(float(point[2]), 4), round(float(point[1]), 4), b.get('countryLabel', {}).get('value', ''), key, kind_of(label)]
         time.sleep(0.3)
