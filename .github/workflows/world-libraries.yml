@@ -16,6 +16,7 @@ jobs:
         with: { ref: '${{ github.ref_name }}' }  # latest branch head, not the commit that queued this run
       - run: python3 tools/world_libraries.py data/world-libraries.json
       - run: python3 tools/osm_libraries.py data/world-libraries.json data/libraries.json data/osm-libraries.json
+        timeout-minutes: 120
         continue-on-error: true  # scouting OpenStreetMap for libraries Wikidata lacks is an extra: a failure keeps last week's finds
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
