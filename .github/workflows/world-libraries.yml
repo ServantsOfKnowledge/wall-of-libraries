@@ -2,7 +2,7 @@ name: world-libraries
 on:
   schedule: [{ cron: '23 4 * * 1' }]   # UTC, weekly
   push:
-    branches: [main, om/library-scout]  # om/library-scout: test run only, remove before merge
+    branches: [main]
     paths: ['tools/world_libraries.py', 'tools/osm_libraries.py', 'tools/places.py', 'tools/photos.py', 'tools/logos.py', '.github/workflows/world-libraries.yml']
   workflow_dispatch:
 permissions: { contents: write }
