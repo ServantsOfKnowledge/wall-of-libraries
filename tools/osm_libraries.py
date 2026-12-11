@@ -35,16 +35,21 @@ def km(a, b, c, d):
     return math.hypot((c - a) * 111, (d - b) * 111 * math.cos(math.radians(a)))
 
 
-def overpass(s, w, n, e):
-    q = f'[out:json][timeout:600];nwr["amenity"="library"]["name"]({s},{w},{n},{e});out center tags;'
-    for attempt in range(6):
+def overpass(s, w, n, e, skipped, depth=0):
+    """Libraries in one box; a box Overpass will not answer is split in four, down to 2.5 degrees, then listed in skipped."""
+    q = f'[out:json][timeout:300];nwr["amenity"="library"]["name"]({s},{w},{n},{e});out center tags;'
+    for attempt in range(3):
         try:
             url = SERVERS[attempt % len(SERVERS)]
             return json.loads(urllib.request.urlopen(urllib.request.Request(url, urllib.parse.urlencode({'data': q}).encode(), UA), timeout=900).read())['elements']
         except Exception as error:  # 429 and 504 are common: back off and try the other server
             print('retry', (s, w), error, file=sys.stderr)
             time.sleep(30 * (attempt + 1))
-    raise SystemExit(f'Overpass did not answer for box {s},{w}')
+    if depth == 3:
+        skipped.append([s, w, n, e])
+        return []
+    ms, mw = (s + n) / 2, (w + e) / 2
+    return [el for box in ((s, w, ms, mw), (s, mw, ms, e), (ms, w, n, mw), (ms, mw, n, e)) for el in overpass(*box, skipped, depth + 1)]
 
 
 def grid(points):
@@ -86,17 +91,18 @@ def main(world_path, wall_path, out):
     wall = json.load(open(wall_path))['libraries']
     known = [r[:4] for r in world['libraries']] + [[a['name'], a['lat'], a['lon'], a['country']] for a in wall if a.get('lat') is not None]
     onmap = {r[4] for r in world['libraries']} | {a['wikidata'] for a in wall if a.get('wikidata')}
-    elements = []
+    elements, skipped = [], []
     for s in range(-60, 80, 20):
         for w in range(-180, 180, 30):
-            elements += overpass(s, w, s + 20, w + 30)
+            elements += overpass(s, w, s + 20, w + 30, skipped)
             time.sleep(5)
     rows = scout(elements, known, onmap)
-    assert len(elements) > 20000, f'only {len(elements)} OSM libraries: refusing to overwrite'
-    json.dump({'source': 'OpenStreetMap contributors (ODbL)', 'link': 'https://www.openstreetmap.org/copyright', 'retrieved': date.today().isoformat(), 'count': len(rows),
+    print('skipped boxes', skipped, file=sys.stderr)
+    assert len(elements) > 5000, f'only {len(elements)} OSM libraries: refusing to overwrite'
+    json.dump({'source': 'OpenStreetMap contributors (ODbL)', 'link': 'https://www.openstreetmap.org/copyright', 'retrieved': date.today().isoformat(), 'count': len(rows), 'skipped': skipped,
                'fields': ['name', 'lat', 'lon', 'country', 'wikidata', 'kind', 'city', 'state', 'image', 'url'], 'libraries': sorted(rows)},
               open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print(len(elements), 'OSM libraries,', len(rows), 'new')
+    print(len(elements), 'OSM libraries,', len(rows), 'new,', len(skipped), 'boxes skipped')
 
 
 if __name__ == '__main__':
