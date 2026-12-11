@@ -104,7 +104,7 @@
 "src": "assets/logos/hathi.png"
 },
 "hkcl": {
-"from": "https://icons.duckduckgo.com/ip3/www.hkpl.gov.hk.ico",
+"from": "https://www.hkpl.gov.hk/favicon.ico",
 "src": "assets/logos/hkcl.ico"
 },
 "ia": {
@@ -208,7 +208,7 @@
 "src": "assets/logos/qnl.ico"
 },
 "rekhta": {
-"from": "https://icons.duckduckgo.com/ip3/www.rekhta.org.ico",
+"from": "https://rekhta.pc.cdn.bitgravity.com/content/images/favico.png",
 "src": "assets/logos/rekhta.png"
 },
 "rmrl": {
@@ -272,7 +272,7 @@
 "src": "assets/logos/tianyi.ico"
 },
 "tpl": {
-"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796987622437",
+"from": "https://cor-liv-cdn-static.bibliocommons.com/images/ONT-TPL/favicon.ico?1796988375358",
 "src": "assets/logos/tpl.ico"
 },
 "turanga": {
