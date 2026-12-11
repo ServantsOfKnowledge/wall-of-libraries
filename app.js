@@ -12,8 +12,9 @@ const OTHER = 'library', NAMED = [
 const kindOf = n => (NAMED.find(([, re]) => re.test(n.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) || [OTHER])[0];
 // Rows from IIMA Archives' "Archives on India" list (data/iima.json, built by tools/iima.py) join the world layer; their id is iima<n>, not a Wikidata Q-id.
 const IIMA = 'https://archives.iima.ac.in/archives_on_india.html', isQ = w => /^Q\d+$/.test(w[4]);
-const from = w => isQ(w) ? 'from Wikidata' : 'from IIMA Archives on India';
-const srcA = w => isQ(w) ? `<a href="https://www.wikidata.org/wiki/${esc(w[4])}" target="_blank" rel="noopener">Wikidata ›</a>` : `${/^https?:\/\//.test(w[9] || '') ? `<a href="${esc(w[9])}" target="_blank" rel="noopener">Official site ›</a> ` : ''}<a href="${IIMA}" target="_blank" rel="noopener">IIMA list ›</a>`;
+const isO = w => /^osm\//.test(w[4]), osmA = w => `<a href="https://www.openstreetmap.org/${esc(w[4].slice(4))}" target="_blank" rel="noopener">OpenStreetMap ›</a>`;
+const from = w => isQ(w) ? 'from Wikidata' : isO(w) ? 'from OpenStreetMap' : 'from IIMA Archives on India';
+const srcA = w => isQ(w) ? `<a href="https://www.wikidata.org/wiki/${esc(w[4])}" target="_blank" rel="noopener">Wikidata ›</a>` : `${/^https?:\/\//.test(w[9] || '') ? `<a href="${esc(w[9])}" target="_blank" rel="noopener">Official site ›</a> ` : ''}${isO(w) ? osmA(w) : `<a href="${IIMA}" target="_blank" rel="noopener">IIMA list ›</a>`}`;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const NE_NAME = { 'United States': 'United States of America', 'Vatican City': 'Vatican' };
 const ANY = [['volunteer', 'Take part from home or in person'], ['online', 'Explore online'], ['open', 'Visit: reading rooms and open hours'], ['', 'Exhibitions, talks and events through the year']];
@@ -401,10 +402,10 @@ $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('de
 addEventListener('hashchange', route);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 
-Promise.all([fetch('data/libraries.json').then(r => r.json()), fetch('data/world-libraries.json').then(r => r.ok ? r.json() : { libraries: [] }).catch(() => ({ libraries: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/iima.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/photos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos, iima, photos]) => {
+Promise.all([fetch('data/libraries.json').then(r => r.json()), fetch('data/world-libraries.json').then(r => r.ok ? r.json() : { libraries: [] }).catch(() => ({ libraries: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/iima.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/photos.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/osm-libraries.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos, iima, photos, osm]) => {
   LOGOS = logos; PHOTOS = photos;
   const onWall = new Set(wallData.libraries.map(a => a.wikidata).filter(Boolean));
-  A = wallData.libraries.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; const dup = sameAs(A); WORLD = [...(world.libraries || []), ...(iima.libraries || [])].filter(w => !onWall.has(w[4]) && !dup(w[0], w[1], w[2])); WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image'); WK = (world.fields || []).indexOf('kind');
+  A = wallData.libraries.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; const dup = sameAs(A); WORLD = [...(world.libraries || []), ...(iima.libraries || []), ...(osm.libraries || [])].filter(w => !onWall.has(w[4]) && !dup(w[0], w[1], w[2])); WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image'); WK = (world.fields || []).indexOf('kind');
   if (WK >= 0) for (const w of WORLD) if (w[WK] === OTHER) w[WK] = kindOf(w[0]);
   byId = Object.fromEntries(A.map(a => [a.id, a])); DECK = shuffle(A.filter(a => a.treasure)); savePass();
   $('n-wall').textContent = A.length; $('n-countries').textContent = new Set(A.map(a => a.country)).size;

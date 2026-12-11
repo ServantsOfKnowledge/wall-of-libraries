@@ -36,6 +36,8 @@ A = [
   'Kerala’s first public library, at the heart of the state where nearly every village has a reading room.', [OPEN]),
  ('scl-blr', 'State Central Library, Bengaluru', 'public', 'Bengaluru', 'India', SA, 12.9760, 77.5940, 1915, None,
   'The red Seshadri Iyer Memorial Hall in Cubbon Park, with a children’s library alongside.', [OPEN]),
+ ('nlsiu', 'Narayana Rao Melgiri National Law Library, NLSIU', 'academic', 'Bengaluru', 'India', SA, 12.9531, 77.5142, 2005, 'https://www.nls.ac.in',
+  'The library of the National Law School of India University in Nagarbhavi, among India’s largest law libraries, recently rebuilt to seat 600 readers.', [OPEN]),
  ('dpl', 'Delhi Public Library', 'public', 'Delhi', 'India', SA, 28.6560, 77.2270, 1951, 'https://dpl.gov.in',
   'A public library system for Delhi, started with UNESCO, with branches and mobile vans across the city.', [OPEN, E('Mobile library vans', 'open')]),
  ('ndli', 'National Digital Library of India', 'digital', 'Kharagpur', 'India', SA, 22.3149, 87.3105, None, 'https://ndl.iitkgp.ac.in',
@@ -219,7 +221,7 @@ A = [
 ]
 
 # Run by a government, public university or public body; everything else is private (foundations, trusts, families, non-profits, companies).
-GOV = {'nli', 'khuda', 'raza', 'sarasvati', 'connemara', 'kscl', 'scl-blr', 'dpl', 'ndli', 'jaffna', 'ppl', 'ndl', 'nlc', 'tianyi', 'hkcl', 'nlk', 'nlb', 'perpusnas',
+GOV = {'nli', 'khuda', 'raza', 'sarasvati', 'connemara', 'kscl', 'scl-blr', 'nlsiu', 'dpl', 'ndli', 'jaffna', 'ppl', 'ndl', 'nlc', 'tianyi', 'hkcl', 'nlk', 'nlb', 'perpusnas',
        'bl', 'bodleian', 'rylands', 'lob', 'tcd', 'bnf', 'dnb', 'stuttgart', 'kb', 'onb', 'vatican', 'laurenziana', 'joanina', 'bne', 'oodi', 'dokk1', 'sthlm', 'rsl',
        'loc', 'bpl', 'chicago', 'seattle', 'lac', 'tpl', 'calgary', 'vasconcelos', 'bnm', 'bnjm', 'arango', 'bnp', 'bnb', 'bnmm', 'bncl',
        'alexandrina', 'qarawiyyin', 'nlsa', 'knls', 'camel', 'suleymaniye', 'nli-il', 'qnl', 'mbrl', 'nla', 'slv', 'slnsw', 'natlib-nz', 'turanga'}
