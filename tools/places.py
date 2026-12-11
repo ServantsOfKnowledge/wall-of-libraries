@@ -63,7 +63,7 @@ def states(lats, lons, regs):
 
 def cities(qids):
     """Wikidata P131 label for each item, in batches; a batch that fails is skipped (its cities stay as they were)."""
-    got = {}
+    got, qids = {}, [q for q in qids if re.fullmatch(r'Q\d+', q)]  # rows from other sources (OpenStreetMap) keep their own city
     for i in range(0, len(qids), 1500):
         q = f'''SELECT ?a ?pLabel WHERE {{ VALUES ?a {{ {' '.join('wd:' + x for x in qids[i:i + 1500])} }} ?a wdt:P131 ?p .
           SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,fr,es,de,it,pt,ru,ja,zh,hi". }} }}'''

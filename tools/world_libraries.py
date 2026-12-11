@@ -31,6 +31,13 @@ def sparql(query, tries=6):
     raise SystemExit('Wikidata did not answer')
 
 
+def borrowed(query):
+    try:
+        return sparql(query, tries=2)
+    except SystemExit:  # an extra: a timeout here must not lose the weekly refresh
+        return []
+
+
 def qid(uri):
     return uri.rsplit('/', 1)[1]
 
@@ -55,6 +62,11 @@ def main(out):
               SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,fr,es,de,it,pt,ru,ja,zh,hi". }} }} LIMIT {PAGE} OFFSET {offset}''')
             rows += page; offset += PAGE
             if len(page) < PAGE: break
+        # Libraries with no coordinates of their own (often a university's library) take the point of the place they are in or part of.
+        rows += borrowed(f'''SELECT ?a ?aLabel ?coord ?countryLabel WHERE {{ ?a wdt:P31 wd:{c} . FILTER NOT EXISTS {{ ?a wdt:P625 [] }}
+          ?a wdt:P276|wdt:P361|wdt:P749 ?p . ?p wdt:P625 ?coord .
+          FILTER NOT EXISTS {{ ?a wdt:P576|wdt:P3999 [] }} OPTIONAL {{ ?a wdt:P17 ?country }}
+          SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,fr,es,de,it,pt,ru,ja,zh,hi". }} }} LIMIT {PAGE}''')
         for b in rows:
             point = re.match(r'Point\(([-\d.eE]+) ([-\d.eE]+)\)', b['coord']['value'])
             key = qid(b['a']['value'])
