@@ -20,7 +20,7 @@
 "src": "assets/logos/asiatic-kol.png"
 },
 "beinecke": {
-"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1795976874",
+"from": "https://beinecke.library.yale.edu/themes/custom/yl26/images/apple-touch-icon.png?v=1796008273",
 "src": "assets/logos/beinecke.png"
 },
 "bhl": {
@@ -104,7 +104,7 @@
 "src": "assets/logos/hathi.png"
 },
 "hkcl": {
-"from": "https://www.hkpl.gov.hk/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.hkpl.gov.hk.ico",
 "src": "assets/logos/hkcl.ico"
 },
 "ia": {
@@ -112,7 +112,7 @@
 "src": "assets/logos/ia.png"
 },
 "kb": {
-"from": "https://www.kb.nl/themes/custom/kbcorporate/static/images/favicon/apple-touch-icon-1024x1024.png",
+"from": "https://icons.duckduckgo.com/ip3/www.kb.nl.ico",
 "src": "assets/logos/kb.png"
 },
 "knls": {
@@ -180,11 +180,11 @@
 "src": "assets/logos/nlsiu.png"
 },
 "nypl": {
-"from": "https://www.nypl.org/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.nypl.org.ico",
 "src": "assets/logos/nypl.ico"
 },
 "onb": {
-"from": "https://www.onb.ac.at/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.onb.ac.at.ico",
 "src": "assets/logos/onb.ico"
 },
 "oodi": {
@@ -224,7 +224,7 @@
 "src": "assets/logos/rylands.jpg"
 },
 "schomburg": {
-"from": "https://www.nypl.org/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/www.nypl.org.ico",
 "src": "assets/logos/schomburg.ico"
 },
 "seattle": {
